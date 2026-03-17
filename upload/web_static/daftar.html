@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Web Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { dark: '#0f172a', card: '#1e293b', primary: '#6366f1' } } } }
+    </script>
+</head>
+<body id="register-page" class="bg-dark min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-card w-full max-w-md p-8 rounded-2xl shadow-2xl border border-gray-700">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white mb-2">Join Us!</h2>
+            <p class="text-gray-400 text-sm">Bikin akun baru, gratis kok.</p>
+        </div>
+
+        <div id="error-message" class="hidden bg-red-500/10 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-6 text-sm text-center"></div>
+        <div id="success-message" class="hidden bg-green-500/10 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-6 text-sm text-center"></div>
+
+        <form id="register-form" class="space-y-4">
+            <div class="relative">
+                <i class="fas fa-envelope absolute left-4 top-3.5 text-gray-500"></i>
+                <input type="email" id="email" placeholder="Email Aktif" required 
+                    class="w-full bg-dark border border-gray-600 text-gray-200 text-sm rounded-xl focus:ring-primary focus:border-primary block pl-10 p-3 outline-none">
+            </div>
+            <div class="relative">
+                <i class="fas fa-lock absolute left-4 top-3.5 text-gray-500"></i>
+                <input type="password" id="password" placeholder="Bikin Password" required 
+                    class="w-full bg-dark border border-gray-600 text-gray-200 text-sm rounded-xl focus:ring-primary focus:border-primary block pl-10 p-3 outline-none">
+            </div>
+            <div class="relative">
+                <i class="fas fa-lock absolute left-4 top-3.5 text-gray-500"></i>
+                <input type="password" id="confirm-password" placeholder="Ulangi Password" required 
+                    class="w-full bg-dark border border-gray-600 text-gray-200 text-sm rounded-xl focus:ring-primary focus:border-primary block pl-10 p-3 outline-none">
+            </div>
+
+            <button type="submit" class="w-full mt-4 text-white bg-gradient-to-r from-primary to-purple-600 hover:opacity-90 font-bold rounded-xl text-sm px-5 py-3 transition-all shadow-lg transform active:scale-95">
+                <span class="btn-text">Gass Daftar</span>
+                <span class="spinner hidden"><i class="fas fa-circle-notch fa-spin"></i></span>
+            </button>
+        </form>
+
+        <div class="mt-6 text-center text-sm">
+            <p class="text-gray-400">Udah punya akun? <a href="login.html" class="text-primary hover:underline font-bold">Login aja</a></p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="dbs.js"></script>
+    <script src="sc.js"></script>
+    <script src="sec.js"></script>
+</body>
+</html>

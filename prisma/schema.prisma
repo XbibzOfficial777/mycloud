@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/cli/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  files     File[]
+  urls      Url[]
+}
+
+model File {
+  id           String   @id @default(cuid())
+  name         String
+  originalName String
+  size         Int
+  type         String
+  hash         String   // For duplicate detection
+  catboxUrl    String   // Catbox.moe URL
+  shortCode    String   @unique // Short code for sharing
+  clicks       Int      @default(0) // Link click counter
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@index([hash])
+  @@index([shortCode])
+}
+
+model Url {
+  id          String     @id @default(cuid())
+  originalUrl String     // Original long URL
+  shortCode   String     @unique // Short code for sharing
+  title       String?    // Page title (fetched)
+  clicks      Int        @default(0)
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visits      UrlVisit[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([userId])
+  @@index([shortCode])
+}
+
+model UrlVisit {
+  id        String   @id @default(cuid())
+  urlId     String
+  url       Url      @relation(fields: [urlId], references: [id], onDelete: Cascade)
+  ip        String?  // Visitor IP
+  country   String?  // Country from IP
+  city      String?  // City from IP
+  region    String?  // Region/State
+  latitude  Float?   // GPS Latitude
+  longitude Float?   // GPS Longitude
+  userAgent String?  // Browser info
+  device    String?  // Device type (mobile/desktop)
+  browser   String?  // Browser name
+  os        String?  // Operating system
+  referer   String?  // Referrer URL
+  createdAt DateTime @default(now())
+
+  @@index([urlId])
+  @@index([country])
+  @@index([createdAt])
+}

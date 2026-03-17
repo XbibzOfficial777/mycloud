@@ -1,0 +1,688 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* =====================================================
+   WebCloud Theme - Modern Cloud Storage Application
+   Color Palette: Purple/Violet/Cyan Gradients
+   ===================================================== */
+
+:root {
+  --radius: 0.75rem;
+  
+  /* Background & Foreground */
+  --background: oklch(0.995 0.002 300);
+  --foreground: oklch(0.165 0.02 280);
+  
+  /* Card */
+  --card: oklch(0.99 0.005 300);
+  --card-foreground: oklch(0.165 0.02 280);
+  
+  /* Popover */
+  --popover: oklch(0.995 0.005 300);
+  --popover-foreground: oklch(0.165 0.02 280);
+  
+  /* Primary - Vibrant Purple */
+  --primary: oklch(0.55 0.25 300);
+  --primary-foreground: oklch(0.99 0.005 300);
+  
+  /* Secondary - Soft Violet */
+  --secondary: oklch(0.96 0.025 300);
+  --secondary-foreground: oklch(0.35 0.1 300);
+  
+  /* Muted */
+  --muted: oklch(0.96 0.015 300);
+  --muted-foreground: oklch(0.5 0.03 280);
+  
+  /* Accent - Cyan Gradient Start */
+  --accent: oklch(0.92 0.05 195);
+  --accent-foreground: oklch(0.25 0.08 195);
+  
+  /* Destructive */
+  --destructive: oklch(0.6 0.22 25);
+  
+  /* Border & Input */
+  --border: oklch(0.91 0.02 300);
+  --input: oklch(0.91 0.02 300);
+  --ring: oklch(0.55 0.25 300);
+  
+  /* Chart Colors - Vibrant Gradient Palette */
+  --chart-1: oklch(0.6 0.22 300);
+  --chart-2: oklch(0.65 0.18 330);
+  --chart-3: oklch(0.6 0.15 195);
+  --chart-4: oklch(0.7 0.2 280);
+  --chart-5: oklch(0.65 0.12 260);
+  
+  /* Sidebar */
+  --sidebar: oklch(0.985 0.008 300);
+  --sidebar-foreground: oklch(0.2 0.02 280);
+  --sidebar-primary: oklch(0.55 0.25 300);
+  --sidebar-primary-foreground: oklch(0.99 0.005 300);
+  --sidebar-accent: oklch(0.94 0.04 300);
+  --sidebar-accent-foreground: oklch(0.3 0.08 300);
+  --sidebar-border: oklch(0.92 0.015 300);
+  --sidebar-ring: oklch(0.55 0.25 300);
+  
+  /* Custom Theme Variables */
+  --gradient-start: oklch(0.55 0.25 300);
+  --gradient-mid: oklch(0.6 0.22 330);
+  --gradient-end: oklch(0.6 0.15 195);
+  --glow-color: oklch(0.55 0.25 300 / 0.4);
+  --glass-bg: oklch(0.99 0.005 300 / 0.7);
+  --glass-border: oklch(0.95 0.02 300 / 0.5);
+  
+  /* Animation Durations */
+  --theme-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================================================
+   Dark Mode Theme
+   ===================================================== */
+
+.dark {
+  /* Background & Foreground - Deep Dark with visible purple tint */
+  --background: oklch(0.18 0.02 280);
+  --foreground: oklch(0.97 0.01 300);
+  
+  /* Card */
+  --card: oklch(0.17 0.02 280);
+  --card-foreground: oklch(0.97 0.01 300);
+  
+  /* Popover */
+  --popover: oklch(0.15 0.02 280);
+  --popover-foreground: oklch(0.97 0.01 300);
+  
+  /* Primary - Glowing Violet */
+  --primary: oklch(0.7 0.22 300);
+  --primary-foreground: oklch(0.12 0.015 280);
+  
+  /* Secondary */
+  --secondary: oklch(0.24 0.04 280);
+  --secondary-foreground: oklch(0.9 0.05 300);
+  
+  /* Muted */
+  --muted: oklch(0.22 0.025 280);
+  --muted-foreground: oklch(0.7 0.04 300);
+  
+  /* Accent */
+  --accent: oklch(0.25 0.06 195);
+  --accent-foreground: oklch(0.9 0.06 195);
+  
+  /* Destructive */
+  --destructive: oklch(0.65 0.2 25);
+  
+  /* Border & Input */
+  --border: oklch(0.28 0.03 280);
+  --input: oklch(0.25 0.03 280);
+  --ring: oklch(0.7 0.22 300);
+  
+  /* Chart Colors - Glowing Gradient */
+  --chart-1: oklch(0.7 0.22 300);
+  --chart-2: oklch(0.72 0.18 330);
+  --chart-3: oklch(0.68 0.15 195);
+  --chart-4: oklch(0.75 0.2 280);
+  --chart-5: oklch(0.7 0.15 260);
+  
+  /* Sidebar */
+  --sidebar: oklch(0.14 0.02 280);
+  --sidebar-foreground: oklch(0.95 0.01 300);
+  --sidebar-primary: oklch(0.7 0.22 300);
+  --sidebar-primary-foreground: oklch(0.12 0.015 280);
+  --sidebar-accent: oklch(0.22 0.05 280);
+  --sidebar-accent-foreground: oklch(0.9 0.05 300);
+  --sidebar-border: oklch(0.26 0.03 280);
+  --sidebar-ring: oklch(0.7 0.22 300);
+  
+  /* Custom Dark Theme Variables */
+  --gradient-start: oklch(0.7 0.22 300);
+  --gradient-mid: oklch(0.72 0.18 330);
+  --gradient-end: oklch(0.68 0.15 195);
+  --glow-color: oklch(0.7 0.22 300 / 0.5);
+  --glass-bg: oklch(0.17 0.02 280 / 0.8);
+  --glass-border: oklch(0.35 0.05 280 / 0.3);
+}
+
+/* =====================================================
+   Base Layer Styles
+   ===================================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    transition: border-color var(--theme-transition),
+                background-color var(--theme-transition),
+                color var(--theme-transition);
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Selection Styling */
+  ::selection {
+    background-color: oklch(0.6 0.22 300 / 0.3);
+    color: inherit;
+  }
+  
+  .dark ::selection {
+    background-color: oklch(0.7 0.22 300 / 0.4);
+  }
+}
+
+/* =====================================================
+   Custom Scrollbar Styling
+   ===================================================== */
+
+/* WebKit Scrollbars (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--gradient-start),
+    var(--gradient-mid)
+  );
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--gradient-mid),
+    var(--gradient-end)
+  );
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gradient-start) transparent;
+}
+
+/* Dark Mode Scrollbar Adjustments */
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--gradient-start),
+    var(--gradient-mid)
+  );
+  box-shadow: 0 0 10px var(--glow-color);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  box-shadow: 0 0 15px var(--glow-color);
+}
+
+/* =====================================================
+   Animation Keyframes
+   ===================================================== */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--glow-color),
+                0 0 40px oklch(0.55 0.25 300 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--glow-color),
+                0 0 60px oklch(0.55 0.25 300 / 0.3);
+  }
+}
+
+@keyframes border-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   Custom Utility Classes
+   ===================================================== */
+
+/* Glass Morphism Effect */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 4px 6px oklch(0 0 0 / 0.05),
+    0 10px 20px oklch(0 0 0 / 0.03);
+}
+
+.dark .glass {
+  box-shadow: 
+    0 4px 6px oklch(0 0 0 / 0.2),
+    0 10px 20px oklch(0 0 0 / 0.1),
+    inset 0 1px 0 oklch(1 0 0 / 0.05);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 50%,
+    var(--gradient-end) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Gradient Border */
+.gradient-border {
+  position: relative;
+  background: var(--background);
+  border-radius: var(--radius);
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 50%,
+    var(--gradient-end) 100%
+  );
+  background-size: 200% 200%;
+  animation: border-gradient 3s ease infinite;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glow Effect */
+.glow {
+  box-shadow: 
+    0 0 20px var(--glow-color),
+    0 0 40px oklch(0.55 0.25 300 / 0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+.glow:hover {
+  box-shadow: 
+    0 0 30px var(--glow-color),
+    0 0 60px oklch(0.55 0.25 300 / 0.25);
+}
+
+.dark .glow {
+  box-shadow: 
+    0 0 25px var(--glow-color),
+    0 0 50px oklch(0.7 0.22 300 / 0.2);
+}
+
+.dark .glow:hover {
+  box-shadow: 
+    0 0 35px var(--glow-color),
+    0 0 70px oklch(0.7 0.22 300 / 0.3);
+}
+
+/* Floating Animation */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Slow Pulse Animation */
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* Gradient Animation */
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Glow Pulse Animation */
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Fade In Animation */
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Scale In Animation */
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out forwards;
+}
+
+/* Slide Up Animation */
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+/* Shimmer Effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(1 0 0 / 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.dark .shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(1 0 0 / 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* =====================================================
+   Additional Utility Classes
+   ===================================================== */
+
+/* Primary Gradient Background */
+.gradient-primary {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 100%
+  );
+}
+
+/* Full Gradient Background */
+.gradient-full {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 50%,
+    var(--gradient-end) 100%
+  );
+}
+
+/* Subtle Background Pattern */
+.bg-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--gradient-start) 3%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, color-mix(in srgb, var(--gradient-end) 3%, transparent) 0%, transparent 50%);
+}
+
+.dark .bg-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--gradient-start) 8%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, color-mix(in srgb, var(--gradient-end) 8%, transparent) 0%, transparent 50%);
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 12px 24px oklch(0 0 0 / 0.08),
+    0 4px 8px oklch(0 0 0 / 0.04);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 
+    0 12px 24px oklch(0 0 0 / 0.3),
+    0 4px 8px oklch(0 0 0 / 0.2),
+    0 0 20px var(--glow-color);
+}
+
+/* Focus Ring */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--ring);
+}
+
+/* =====================================================
+   Smooth Theme Transition
+   ===================================================== */
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Ensure body is always visible */
+html body {
+  visibility: visible !important;
+}
+
+/* =====================================================
+   Print Styles
+   ===================================================== */
+
+@media print {
+  .glass,
+  .gradient-border::before,
+  .glow,
+  .shimmer {
+    display: none;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* =====================================================
+   Mobile Responsive Fixes
+   ===================================================== */
+
+/* Ensure proper spacing for fixed elements */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Fix for mobile header overlap */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* Mobile card adjustments */
+@media (max-width: 640px) {
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  
+  /* Ensure touch targets are large enough */
+  button, 
+  [role="button"],
+  a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Fix button sizes */
+  .btn-sm-mobile {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+/* Sheet dialog styling */
+[data-radix-popper-content-wrapper] {
+  z-index: 60 !important;
+}
+
+/* Fix z-index layering */
+.z-header {
+  z-index: 40;
+}
+
+.z-modal {
+  z-index: 50;
+}
+
+.z-toast {
+  z-index: 60;
+}
+
+.z-tooltip {
+  z-index: 70;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCloud Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { dark: '#0f172a', card: '#1e293b', primary: '#6366f1' } } } }
+    </script>
+</head>
+<body id="viewer-page" class="bg-dark text-gray-200 min-h-screen flex items-center justify-center p-4">
+
+    <div id="loader" class="text-center">
+        <img src="load.gif" alt="Loading..." class="w-24 h-24 object-contain mx-auto mb-4">
+        <h3 class="text-xl font-bold text-white">Sedang Memuat File...</h3>
+        <p class="text-sm text-gray-400 mt-2">Sabar ya, tergantung koneksi lo.</p>
+        
+        <div id="download-progress-container" class="mt-6 w-64 mx-auto hidden">
+            <div class="w-full bg-gray-700 rounded-full h-2">
+                <div id="download-progress-bar-inner" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="download-status" class="text-xs mt-2 text-primary font-mono"></p>
+        </div>
+    </div>
+
+    <div id="viewer-main-content" class="bg-card w-full max-w-4xl rounded-2xl border border-gray-700 shadow-2xl overflow-hidden hidden">
+        <div id="content-preview" class="bg-black/40 flex items-center justify-center min-h-[300px] max-h-[80vh] p-4 overflow-auto">
+            </div>
+        
+        <div id="file-details" class="p-6 border-t border-gray-700 bg-card">
+            </div>
+    </div>
+
+    <div id="error-display" class="hidden text-center bg-card p-8 rounded-2xl border border-red-500/50 shadow-xl max-w-md">
+        <i class="fas fa-bug text-4xl text-red-500 mb-4"></i>
+        <h3 class="text-xl font-bold text-white">Waduh, Error!</h3>
+        <p id="viewer-error-message" class="text-gray-400 my-4 text-sm"></p>
+        <a href="index.html" class="inline-block bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-full transition">
+            Balik ke Dashboard
+        </a>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="dbs.js"></script>
+    <script src="sec.js"></script>
+    <script src="sc.js"></script>
+</body>
+</html>

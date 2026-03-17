@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Web Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                        primary: '#6366f1',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body id="dashboard-page" class="bg-dark text-gray-200 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <header class="glass fixed w-full top-0 z-50 border-b border-gray-700">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-500">
+                WebCloud
+            </div>
+            <nav class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-3 bg-gray-800 px-4 py-2 rounded-full border border-gray-700">
+                    <img src="https://placehold.co/40x40/1e1e1e/e0e0e0?text=..." alt="Profile" id="nav-pfp" class="w-8 h-8 rounded-full object-cover border-2 border-primary">
+                    <span id="nav-nickname" class="text-sm font-medium">Loading...</span>
+                </div>
+                <a href="profil.html" class="hover:text-primary transition"><i class="fas fa-user"></i></a>
+                <a href="api.html" class="hover:text-primary transition"><i class="fas fa-code"></i></a>
+                <button id="logout-btn" class="text-red-500 hover:text-red-400 transition"><i class="fas fa-sign-out-alt"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pt-28 pb-10">
+        <div class="bg-card rounded-2xl p-8 border border-gray-700 shadow-2xl mb-10 text-center relative overflow-hidden group">
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            
+            <h3 class="text-xl font-bold mb-2 relative z-10"><i class="fas fa-cloud-upload-alt text-primary mr-2"></i> Unggah File Baru</h3>
+            <p class="text-gray-400 text-sm mb-6 relative z-10">Drag & drop file lo atau klik tombol di bawah</p>
+            
+            <div class="relative z-10 max-w-md mx-auto">
+                <input type="file" id="file-input" class="hidden">
+                <button id="select-file-btn" class="w-full bg-gray-700 hover:bg-gray-600 text-white py-3 rounded-xl border-2 border-dashed border-gray-500 hover:border-primary transition-all duration-300">
+                    Pilih File dari Device
+                </button>
+                <div id="file-name-display" class="mt-2 text-sm text-gray-400">Tidak ada file dipilih</div>
+                
+                <button id="upload-btn" class="mt-4 w-full bg-gradient-to-r from-primary to-purple-600 hover:opacity-90 text-white font-bold py-3 rounded-xl shadow-lg transform active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <i class="fas fa-rocket mr-2"></i> Gass Upload
+                </button>
+
+                <div id="upload-progress-container" class="mt-6 hidden">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span>Uploading...</span>
+                        <span id="upload-percentage">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div id="progress-bar-inner" class="bg-primary h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p id="upload-status" class="text-xs mt-2 text-gray-400 animate-pulse"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex items-center justify-between">
+            <h3 class="text-xl font-bold"><i class="fas fa-folder-open text-primary mr-2"></i> File Saya</h3>
+        </div>
+
+        <div id="file-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="col-span-full flex flex-col items-center justify-center py-12">
+                <img src="load.gif" alt="Loading..." class="w-16 h-16 object-contain mb-4">
+                <p class="text-gray-500">Lagi ngambil data...</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="share-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="bg-card p-6 rounded-2xl border border-gray-700 w-full max-w-md shadow-2xl transform transition-all scale-100">
+            <div class="flex justify-between items-center mb-4">
+                <h4 id="modal-title" class="text-lg font-bold text-white">Bagikan File</h4>
+                <button class="close-btn text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <p id="modal-description" class="text-gray-400 text-sm mb-4">Salin link di bawah buat bagiin ke temen lo.</p>
+            
+            <div class="flex gap-2">
+                <input type="text" id="share-link-input" class="w-full bg-dark border border-gray-600 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-primary text-gray-300" readonly>
+                <button id="copy-link-btn" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition"><i class="fas fa-copy"></i></button>
+            </div>
+            <p id="copy-status" class="text-green-400 text-xs mt-2 hidden text-center"><i class="fas fa-check-circle"></i> Link berhasil disalin!</p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="dbs.js"></script>
+    <script src="sc.js"></script>
+    <script src="sec.js"></script>
+</body>
+</html>

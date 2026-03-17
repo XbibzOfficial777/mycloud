@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profil - Web Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { dark: '#0f172a', card: '#1e293b', primary: '#6366f1' } } } }
+    </script>
+</head>
+<body id="profile-page" class="bg-dark text-gray-200">
+
+    <header class="bg-card/80 backdrop-blur border-b border-gray-700 fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl text-white"><a href="index.html">WebCloud</a></div>
+            <button id="logout-btn" class="bg-red-500/20 text-red-500 hover:bg-red-500 hover:text-white px-4 py-2 rounded-lg transition text-sm font-bold">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 pt-28 pb-10 max-w-2xl">
+        <div class="bg-card rounded-2xl p-8 border border-gray-700 shadow-2xl">
+            <h3 class="text-2xl font-bold mb-6 border-b border-gray-700 pb-4"><i class="fas fa-user-edit text-primary mr-2"></i> Edit Profil</h3>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="w-full md:w-auto flex flex-col items-center">
+                    <div class="relative group cursor-pointer" onclick="document.getElementById('pfp-input').click()">
+                        <img src="https://placehold.co/150x150/1e1e1e/e0e0e0?text=Foto" alt="Foto" id="pfp-preview" 
+                             class="w-32 h-32 rounded-full object-cover border-4 border-gray-700 group-hover:border-primary transition duration-300">
+                        <div class="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <i class="fas fa-camera text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <input type="file" id="pfp-input" accept="image/*" class="hidden">
+                    <p class="text-xs text-gray-500 mt-2">Max 5MB (JPG/PNG)</p>
+                </div>
+
+                <div class="flex-1 w-full space-y-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Nickname</label>
+                        <input type="text" id="nickname-input" placeholder="Nama keren lo" 
+                               class="w-full bg-dark border border-gray-600 rounded-lg px-4 py-2 focus:border-primary outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Email</label>
+                        <input type="email" id="user-email-display" readonly disabled 
+                               class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-2 text-gray-500 cursor-not-allowed">
+                    </div>
+                     <div>
+                        <label class="block text-sm text-gray-400 mb-1">User ID</label>
+                        <input type="text" id="user-id-display" readonly disabled 
+                               class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-2 text-xs font-mono text-gray-500 cursor-not-allowed">
+                    </div>
+                </div>
+            </div>
+
+            <div id="profile-message" class="hidden mt-6 p-3 rounded-lg text-center text-sm"></div>
+
+            <div class="mt-8 flex flex-col gap-4">
+                <button id="save-profile-btn" class="w-full bg-primary hover:bg-indigo-600 text-white font-bold py-3 rounded-xl transition shadow-lg">
+                    <span class="btn-text">Simpan Perubahan</span>
+                    <span class="spinner hidden"><i class="fas fa-circle-notch fa-spin"></i></span>
+                </button>
+                
+                <div class="border-t border-gray-700 pt-6 mt-2">
+                    <h4 class="text-white font-bold mb-2"><i class="fas fa-key text-yellow-500 mr-2"></i> Keamanan</h4>
+                    <p class="text-sm text-gray-400 mb-3">Mau ganti password? Klik tombol di bawah buat dapet link reset.</p>
+                    <div id="reset-message" class="hidden text-sm mb-2 text-green-400"></div>
+                    <button id="reset-password-btn" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm transition">
+                        Kirim Link Reset Password
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="dbs.js"></script>
+    <script src="sc.js"></script>
+    <script src="sec.js"></script>
+</body>
+</html>
